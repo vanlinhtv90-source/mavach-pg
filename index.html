@@ -47,7 +47,6 @@ h1{font-family:var(--font-head);font-size:22px;margin:0;letter-spacing:-.01em;te
 .flt .chips{gap:5px;padding-bottom:0}
 .flt input[type=text]{padding:8px 10px;font-size:15px}
 .flt button{padding:7px 11px}
-@media (max-width:640px){.flt .chips{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:max-content;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}.flt .chips::-webkit-scrollbar{display:none}.flt .chip{white-space:nowrap}}
 label.lbl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 input[type=text],input[type=number],select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
@@ -88,6 +87,7 @@ details.opt summary{font-size:13px;color:var(--muted);cursor:pointer}
 .qb input{width:64px;padding:8px 2px;font-size:16px;text-align:center;font-variant-numeric:tabular-nums}
 .qb input::placeholder{font-size:12px}
 .item.has{border-color:var(--ok);background:var(--ok-soft)}
+.bc{display:inline-block;white-space:nowrap;margin-right:10px}
 .ck{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px;background:var(--accent-soft);color:var(--accent);margin-right:6px;white-space:nowrap}
 .gh.o td{}
 tr.ghr td{background:var(--accent);color:var(--accent-fg);font-weight:700;padding:7px 8px}
@@ -116,10 +116,11 @@ td.num{padding-inline:2px}
 td.pc{padding-inline:0 2px}
 td .nm{overflow-wrap:anywhere;font-weight:600;min-width:0}
 td:first-child{width:100%;max-width:1px}
-td .s2{display:block;word-break:break-all;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+td .s2{display:block;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .empty{color:var(--muted);padding:14px 4px;font-size:14px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:center;gap:10px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;z-index:20;max-width:90vw;text-align:center}
+@media (max-width:640px){body .item .top{flex-wrap:wrap;row-gap:4px}body .item .txt{flex:1 1 100%}body .qb{flex:1 1 100%;justify-content:flex-end;align-items:center}body .qb .pr{margin-right:auto;width:auto;font-size:15px;font-weight:600;color:var(--fg)}body .qb input{width:84px;padding:8px 2px}body .ordbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1 1 100%}body .ordbtns button{padding:9px 6px;font-size:14px}body .ordbtns #exportImg{grid-column:1/-1;order:-1}body .ordbtns #clear{grid-column:1/-1}body .flt .chips:empty{display:none}body .flt .chips{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:max-content;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}body .flt .chips::-webkit-scrollbar{display:none}body .flt .chip{white-space:nowrap}}
 </style>
 
 <div class="wrap">
@@ -161,9 +162,9 @@ td .s2{display:block;word-break:break-all;font-size:12px;color:var(--muted);font
     <div class="row"><button id="backBtn" type="button">← Quay lại chọn hàng</button></div>
     <div class="row" style="justify-content:space-between">
       <label class="lbl">Đặt hàng <span id="cnt"></span></label>
-      <div class="row">
-        <button id="copyTsv" type="button">Sao chép (dán vào Excel)</button>
-        <button id="copyTxt" type="button">Sao chép dạng chữ</button>
+      <div class="row ordbtns">
+        <button id="copyTsv" type="button">Sao chép Excel</button>
+        <button id="copyTxt" type="button">Sao chép chữ</button>
         <button id="exportImg" class="primary" type="button">Xuất ảnh gửi Zalo</button>
         <button id="clear" class="ghost" type="button">Đơn mới</button>
       </div>
@@ -449,7 +450,7 @@ td .s2{display:block;word-break:break-all;font-size:12px;color:var(--muted);font
     var it=el('div','item'+(openCode===d.c?' open':'')),top=el('div','top'),txt=el('div','txt');
     var nm=el('div','name',disp(d));
     if(d.x===1)nm.appendChild(el('span','tag','đã ngưng'));
-    txt.appendChild(nm);var sm=el('div','sm');sm.appendChild(el('span','ck',CATS[d.k]+' · '+BR[d.r]));sm.appendChild(document.createTextNode(d.c+'  ·  '+(d.b[0]||'chưa có barcode')));txt.appendChild(sm);
+    txt.appendChild(nm);var sm=el('div','sm');sm.appendChild(el('span','ck',CATS[d.k]+' · '+BR[d.r]));sm.appendChild(el('span','bc',d.c));sm.appendChild(el('span','bc',d.b[0]||'chưa có barcode'));txt.appendChild(sm);
     top.appendChild(txt);
     var f=order.find(function(o){return o.c===d.c});
     var qb=el('div','qb');qb.appendChild(el('span','pr',money(d.pr)));
@@ -545,7 +546,7 @@ td .s2{display:block;word-break:break-all;font-size:12px;color:var(--muted);font
       if(w.r!==lastR){lastR=w.r;var hr3=el('tr','gsr'),h3=el('td',null,BR[w.r]);h3.colSpan=5;hr3.appendChild(h3);tb.appendChild(hr3);lastTT=-1}
       var wz=byCode.get(w.o.c)||{k:11,r:20,t:0};if(hasType(wz)&&w.t!==lastTT){lastTT=w.t;var hr4=el('tr','gtr'),h4=el('td',null,typeName(wz));h4.colSpan=5;hr4.appendChild(h4);tb.appendChild(hr4)}
       var d=byCode.get(o.c)||{c:o.c,n:String(o.c),b:[],p:null},tr=el('tr');
-            var td=el('td');td.appendChild(el('div','nm',(i+1)+'. '+disp(d)));td.appendChild(el('span','s2',d.c+(d.b[0]?'  ·  '+d.b[0]:'')));if(d.x===1)td.appendChild(el('span','s2','Đã ngưng trong SDC SOF'));tr.appendChild(td);
+            var td=el('td');td.appendChild(el('div','nm',(i+1)+'. '+disp(d)));var s2=el('span','s2');s2.appendChild(el('span','bc',d.c));if(d.b[0])s2.appendChild(el('span','bc',d.b[0]));td.appendChild(s2);if(d.x===1)td.appendChild(el('span','s2','Đã ngưng trong SDC SOF'));tr.appendChild(td);
       function numCell(key){var td=el('td','num'),inp=el('input');inp.type='number';inp.min='0';inp.value=o[key]||'';inp.placeholder='0';inp.setAttribute('aria-label',(key==='le'?'Số lẻ của ':'Số thùng của ')+disp(d));
         inp.addEventListener('change',function(){var v=parseFloat(inp.value);o[key]=v>0?v:0;if(!(o.le>0)&&!(o.th>0)){order.splice(order.indexOf(o),1)}save();renderOrder();renderCatalog()});td.appendChild(inp);return td}
       tr.appendChild(el('td','num pc',money(d.pr)));tr.appendChild(numCell('th'));tr.appendChild(numCell('le'));
