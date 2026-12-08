@@ -428,7 +428,7 @@ td .s2{display:block;font-size:12px;color:var(--muted);font-variant-numeric:tabu
     box.classList.remove('two','one');
     var cs=[].slice.call(box.children);
     if(!mq.matches)return;
-    if(tab===4&&box.id!=='tabs'){box.classList.add('one');var on1=box.querySelector('.on');if(on1&&on1.scrollIntoView)try{on1.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}return}
+    if(box.id==='tabs'||tab===4){box.classList.add('one');var on1=box.querySelector('.on');if(on1&&on1.scrollIntoView)try{on1.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}return}
     if(cs.length<4)return;
     var w=cs.map(function(c){return c.textContent.length+5}),tot=w.reduce(function(a,b){return a+b},0),acc=0,k=1,best=1e9;
     for(var i=1;i<cs.length;i++){acc+=w[i-1];var df=Math.abs(acc-(tot-acc));if(df<best){best=df;k=i}}
